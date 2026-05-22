@@ -50,6 +50,7 @@ public class SponsorService : ISponsorService
     }
 
     public async Task UpdateAsync(int id, Sponsor sponsor)
+
     {
         var existing = await _sponsorRepository.GetByIdAsync(id);
         if (existing == null)
@@ -63,8 +64,17 @@ public class SponsorService : ISponsorService
                 $"Ya existe otro patrocinador con el nombre '{sponsor.Name}'");
 
         _logger.LogInformation("Updating sponsor {Id}: {Name}", id, sponsor.Name);
-        await _sponsorRepository.UpdateAsync(id, sponsor);
+        sponsor.Id = id;
+        await _sponsorRepository.UpdateAsync(sponsor);
+
     }
+
+
+
+
+
+
+
 
     public async Task DeleteAsync(int id)
     {
@@ -102,7 +112,7 @@ public class SponsorService : ISponsorService
                 $"El patrocinador '{sponsor.Name}' ya está vinculado al torneo '{tournament.Name}'");
 
         link.SponsorId = sponsorId;
-        link.JoinedAt  = DateTime.UtcNow;
+        link.JoinedAt = DateTime.UtcNow;
 
         _logger.LogInformation(
             "Linking sponsor {SponsorId} to tournament {TournamentId} — amount: {Amount}",

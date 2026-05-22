@@ -21,6 +21,7 @@ public class LeagueDbContext : DbContext
     public DbSet<Card> Cards => Set<Card>();
     public DbSet<Sponsor> Sponsors => Set<Sponsor>();
     public DbSet<TournamentSponsor> TournamentSponsors => Set<TournamentSponsor>();
+    public DbSet<MatchLineup> MatchLineups => Set<MatchLineup>();
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -283,6 +284,40 @@ public class LeagueDbContext : DbContext
                   .WithMany(p => p.Goals)
                   .HasForeignKey(g => g.PlayerId)
                   .OnDelete(DeleteBehavior.Restrict);
+        });
+
+
+        // ── MatchLineup Configuration ──
+        modelBuilder.Entity<MatchLineup>(entity =>
+        {
+            entity.HasKey(ml => ml.Id);
+
+            entity.Property(ml => ml.Position)
+                  .IsRequired()
+                  .HasMaxLength(50);
+
+            entity.Property(ml => ml.IsStarter)
+                  .IsRequired();
+
+            entity.Property(ml => ml.CreatedAt)
+                  .IsRequired();
+
+            entity.Property(ml => ml.UpdatedAt)
+                  .IsRequired(false);
+
+            entity.HasOne(ml => ml.Match)
+                  .WithMany(m => m.Lineups)
+                  .HasForeignKey(ml => ml.MatchId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(ml => ml.Player)
+                  .WithMany()
+                  .HasForeignKey(ml => ml.PlayerId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+           
+            entity.HasIndex(ml => new { ml.MatchId, ml.PlayerId })
+                  .IsUnique();
         });
         // ── Sponsor Configuration ──
         modelBuilder.Entity<Sponsor>(entity =>
