@@ -11,9 +11,6 @@ using SportsLeague.DataAccess.Seeders;  // Agregar este using
 var builder = WebApplication.CreateBuilder(args);
 
 
-
-
-
 // ── Entity Framework Core ──
 builder.Services.AddDbContext<LeagueDbContext>(options =>
     options.UseSqlServer(
@@ -31,8 +28,8 @@ builder.Services.AddScoped<IMatchResultRepository, MatchResultRepository>();
 builder.Services.AddScoped<IGoalRepository, GoalRepository>();
 builder.Services.AddScoped<ICardRepository, CardRepository>();
 builder.Services.AddScoped<IMatchLineupRepository, MatchLineupRepository>();
-
-
+builder.Services.AddScoped<ISponsorRepository, SponsorRepository>();
+builder.Services.AddScoped<ITournamentSponsorRepository, TournamentSponsorRepository>(); 
 // ── Services ──
 builder.Services.AddScoped<IMatchLineupService, MatchLineupService>();
 builder.Services.AddScoped<ITeamService, TeamService>();
@@ -43,6 +40,7 @@ builder.Services.AddScoped<IMatchService, MatchService>();
 builder.Services.AddScoped<IMatchEventService, MatchEventService>();
 builder.Services.AddScoped<MatchValidationHelper>();
 builder.Services.AddScoped<IStandingsService, StandingsService>();
+builder.Services.AddScoped<ISponsorService, SponsorService>();
 
 
 
